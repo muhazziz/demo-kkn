@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Duonud - Donat Kentang Premium</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">Duon<span>ud</span></div>
+
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <nav class="nav" id="nav-menu">
+        <a href="#">Beranda</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">Profil</a>
+        <a href="#order">Pesan</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-overlay">
+        <h1>Kelezatan Donat Kentang Autentik</h1>
+        <p>
+          Menghadirkan tekstur lembut dengan pilihan topping premium yang dibuat segar setiap hari.
+        </p>
+        <a href="#menu" class="btn-main">Eksplorasi Menu</a>
+      </div>
+    </section>
+
+    <section class="menu" id="menu">
+      <h2>Varian Menu</h2>
+      <p class="subtitle">
+        Pilihan donat terbaik yang diracik khusus untuk menemani momen berharga Anda.
+      </p>
+
+      <div class="menu-filter">
+        <button class="filter-btn active" data-category="all">Semua</button>
+        <button class="filter-btn" data-category="classic">Classic</button>
+        <button class="filter-btn" data-category="premium">Premium</button>
+        <button class="filter-btn" data-category="bomboloni">Bomboloni</button>
+      </div>
+
+      <div class="menu-container" id="menuContainer"></div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-card">
+        <div class="about-image">
+          <div class="image-placeholder">
+            <img src="img/profile.jpg" alt="Proses Pembuatan Donat" />
+          </div>
+        </div>
+        <div class="about-text">
+          <h3>Profil Duonud</h3>
+          <h1>Kualitas dalam Setiap Adonan</h1>
+          <p>
+            <span>Duonud</span> lahir dari dedikasi untuk menciptakan donat kentang yang memiliki
+            tekstur sangat lembut namun tetap padat. Kami mengedepankan kualitas bahan baku tanpa
+            kompromi.
+          </p>
+          <p>
+            Proses pembuatan kami dilakukan secara higienis dan tradisional untuk memastikan
+            karakteristik rasa yang tetap terjaga hingga ke tangan pelanggan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="order-section" id="order">
+      <div class="order-container">
+        <h2>Formulir Pemesanan</h2>
+        <p>Silakan lengkapi data di bawah ini untuk melakukan pemesanan produk kami.</p>
+        <br />
+        <form id="orderForm">
+          <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" placeholder="Masukkan nama Anda" required />
+          </div>
+          <div class="form-group">
+            <label>Nomor WhatsApp</label>
+            <input type="text" placeholder="Contoh: 08123456789" required />
+          </div>
+          <div class="form-group">
+            <label>Pilih Varian Utama</label>
+            <select id="menuSelect">
+              <option>Classic Glazed - Rp 8.000</option>
+              <option>Cokelat Kacang - Rp 10.000</option>
+              <option>Matcha Almond - Rp 12.000</option>
+              <option>Strawberry Frost - Rp 10.000</option>
+              <option>Tiramisu Bomboloni - Rp 15.000</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Jumlah Pesanan</label>
+            <input type="number" value="1" min="1" required />
+          </div>
+          <div class="form-group">
+            <label>Alamat Lengkap</label>
+            <textarea placeholder="Sebutkan alamat lengkap untuk pengiriman" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Kirim Pesanan</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer" id="contact">
+      <h2>Kontak Kami</h2>
+      <p>Kami siap melayani kebutuhan pesanan untuk berbagai acara formal maupun santai.</p>
+
+      <div class="contact-grid">
+        <div class="contact-item">
+          <h4>Lokasi</h4>
+          <p>Jl. Mantang Blok L Gang IV No. 08 A<br />Jakarta Utara, DKI Jakarta</p>
+        </div>
+        <div class="contact-item">
+          <h4>Telepon</h4>
+          <a href="https://wa.me/6283895742866">083895742866</a>
+        </div>
+        <div class="contact-item">
+          <h4>Jam Operasional</h4>
+          <p>Selasa - Minggu<br />09:00 - 21:00 WIB</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Duonud. Hak Cipta Dilindungi.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
