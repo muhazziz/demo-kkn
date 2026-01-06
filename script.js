@@ -1,92 +1,110 @@
-// Database Menu Duonud
-const donutMenu = [
+// Database Produk Duonud
+const products = [
   {
-    name: "Classic Glazed",
-    category: "classic",
-    description: "Donat kentang lembut dengan lapisan gula bening yang manis.",
+    name: "Potato Original",
     price: 8000,
-    image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=500&q=80",
-  },
-  {
-    name: "Cokelat Kacang",
-    category: "premium",
-    description: "Balutan cokelat tebal dengan taburan kacang tanah sangrai.",
-    price: 10000,
-    image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=500&q=80",
+    cat: "classic",
+    img: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400",
   },
   {
     name: "Matcha Almond",
-    category: "premium",
-    description: "Glaze matcha premium dengan irisan almond renyah.",
     price: 12000,
-    image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=500&q=80",
+    cat: "premium",
+    img: "https://images.unsplash.com/photo-1528975604071-b4dc52a2d18c?w=400",
   },
   {
-    name: "Strawberry Frost",
-    category: "premium",
-    description: "Rasa strawberry yang segar dengan tekstur krim halus.",
+    name: "Chocolate Lava",
     price: 10000,
-    image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=500&q=80",
+    cat: "premium",
+    img: "https://images.unsplash.com/photo-1626015567318-7b44585c54c3?w=400",
   },
   {
-    name: "Tiramisu Bomboloni",
-    category: "bomboloni",
-    description: "Donat isi krim tiramisu yang melimpah dan taburan kakao.",
-    price: 15000,
-    image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=500&q=80",
+    name: "Snow Powder",
+    price: 8000,
+    cat: "classic",
+    img: "https://images.unsplash.com/photo-1527515842128-89c177389846?w=400",
+  },
+  {
+    name: "Strawberry Frosted",
+    price: 10000,
+    cat: "premium",
+    img: "https://images.unsplash.com/photo-1631206752344-7ca07d62719a?w=400",
+  },
+  {
+    name: "Cheese Delight",
+    price: 12000,
+    cat: "premium",
+    img: "https://images.unsplash.com/photo-1596151163125-9a419d854198?w=400",
   },
 ];
 
-const menuContainer = document.getElementById("menuContainer");
+const productGrid = document.getElementById("productGrid");
 const filterBtns = document.querySelectorAll(".filter-btn");
 
-function renderMenu(data) {
-  menuContainer.innerHTML = "";
-  data.forEach((item) => {
-    const card = document.createElement("div");
-    card.className = "menu-item";
-    card.innerHTML = `
-            <img src="${item.image}" alt="${item.name}">
-            <div style="padding: 1.5rem">
-                <h3>${item.name}</h3>
-                <p style="font-size: 0.85rem; color: #777; margin: 10px 0; min-height: 40px;">${
-                  item.description
-                }</p>
-                <p class="price">Rp ${item.price.toLocaleString("id-ID")}</p>
-                <button class="btn-order-small" onclick="document.getElementById('order').scrollIntoView()">Pesan</button>
-            </div>
+// Render Produk ke Grid
+function renderKatalog(filterValue = "all") {
+  productGrid.innerHTML = "";
+  const filtered = filterValue === "all" ? products : products.filter((p) => p.cat === filterValue);
+
+  filtered.forEach((p) => {
+    const item = `
+            <article class="product-card">
+                <img src="${p.img}" alt="${p.name}">
+                <h3>${p.name}</h3>
+                <span class="price-tag">Rp ${p.price.toLocaleString("id-ID")}</span>
+                <button class="btn-buy" onclick="pesanWa('${p.name}')">Pesan via WhatsApp</button>
+            </article>
         `;
-    menuContainer.appendChild(card);
+    productGrid.innerHTML += item;
   });
 }
 
-// Logika Filter
+// Integrasi Pesanan WhatsApp
+function pesanWa(namaProduk) {
+  const waNumber = "6283895742866";
+  const pesan = encodeURIComponent(
+    `Halo Duonud, saya tertarik memesan ${namaProduk}. Mohon info selanjutnya.`
+  );
+  window.open(`https://wa.me/${waNumber}?text=${pesan}`, "_blank");
+}
+
+// Logika Filter Katalog
 filterBtns.forEach((btn) => {
-  btn.addEventListener("click", (e) => {
-    filterBtns.forEach((b) => b.classList.remove("active"));
-    e.target.classList.add("active");
-
-    const category = e.target.dataset.category;
-    const filteredData =
-      category === "all" ? donutMenu : donutMenu.filter((item) => item.category === category);
-
-    renderMenu(filteredData);
+  btn.addEventListener("click", () => {
+    document.querySelector(".filter-btn.active").classList.remove("active");
+    btn.classList.add("active");
+    renderKatalog(btn.dataset.filter);
   });
 });
 
-// Hamburger Menu
+// Scroll Header Effect
+window.addEventListener("scroll", () => {
+  const header = document.getElementById("header");
+  header.classList.toggle("scrolled", window.scrollY > 60);
+});
+
+// Mobile Menu Toggle
 const hamburger = document.getElementById("hamburger");
-const navMenu = document.getElementById("nav-menu");
+const nav = document.getElementById("nav-menu");
 
 hamburger.addEventListener("click", () => {
-  navMenu.classList.toggle("active");
-  // Animasi sederhana hamburger bisa ditambahkan di CSS jika perlu
+  nav.classList.toggle("active");
 });
 
-// Tutup menu saat link diklik
-document.querySelectorAll(".nav a").forEach((link) => {
-  link.addEventListener("click", () => navMenu.classList.remove("active"));
+// Accordion Logic (Single Open)
+const faqs = document.querySelectorAll(".faq-item");
+faqs.forEach((faq) => {
+  faq.addEventListener("click", () => {
+    faqs.forEach((item) => {
+      if (item !== faq) item.removeAttribute("open");
+    });
+  });
 });
 
-// Inisialisasi awal
-renderMenu(donutMenu);
+// Tutup Navigasi Mobile saat Klik Link
+document.querySelectorAll(".nav-link").forEach((link) => {
+  link.addEventListener("click", () => nav.classList.remove("active"));
+});
+
+// Inisialisasi Awal
+renderKatalog();

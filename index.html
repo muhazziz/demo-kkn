@@ -3,141 +3,221 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Duonud - Donat Kentang Premium</title>
-
-    <link rel="stylesheet" href="style.css" />
-
+    <title>Duonud - Kelembutan Donat Kentang Premium</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header class="header">
-      <div class="logo">Duon<span>ud</span></div>
+    <header class="header" id="header">
+      <div class="container nav-wrapper">
+        <a href="#" class="logo">Duon<span>ud</span></a>
 
-      <div class="hamburger" id="hamburger">
-        <span></span>
-        <span></span>
-        <span></span>
+        <nav class="nav" id="nav-menu">
+          <ul class="nav-list">
+            <li><a href="#home" class="nav-link">Beranda</a></li>
+            <li><a href="#katalog" class="nav-link">Katalog</a></li>
+            <li><a href="#profil" class="nav-link">Profil</a></li>
+            <li><a href="#review" class="nav-link">Review</a></li>
+            <li><a href="#faq" class="nav-link">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-btns">
+          <a href="https://wa.me/6283895742866" class="btn-wa-nav" target="_blank"
+            >Pesan Sekarang</a
+          >
+          <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
       </div>
-
-      <nav class="nav" id="nav-menu">
-        <a href="#">Beranda</a>
-        <a href="#menu">Menu</a>
-        <a href="#about">Profil</a>
-        <a href="#order">Pesan</a>
-        <a href="#contact">Kontak</a>
-      </nav>
     </header>
 
-    <section class="hero">
-      <div class="hero-overlay">
-        <h1>Kelezatan Donat Kentang Autentik</h1>
-        <p>
-          Menghadirkan tekstur lembut dengan pilihan topping premium yang dibuat segar setiap hari.
-        </p>
-        <a href="#menu" class="btn-main">Eksplorasi Menu</a>
-      </div>
-    </section>
-
-    <section class="menu" id="menu">
-      <h2>Varian Menu</h2>
-      <p class="subtitle">
-        Pilihan donat terbaik yang diracik khusus untuk menemani momen berharga Anda.
-      </p>
-
-      <div class="menu-filter">
-        <button class="filter-btn active" data-category="all">Semua</button>
-        <button class="filter-btn" data-category="classic">Classic</button>
-        <button class="filter-btn" data-category="premium">Premium</button>
-        <button class="filter-btn" data-category="bomboloni">Bomboloni</button>
-      </div>
-
-      <div class="menu-container" id="menuContainer"></div>
-    </section>
-
-    <section class="about" id="about">
-      <div class="about-card">
-        <div class="about-image">
-          <div class="image-placeholder">
-            <img src="img/profile.jpg" alt="Proses Pembuatan Donat" />
+    <main>
+      <section id="home" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <span class="badge">#1 Donat Kentang Jakarta</span>
+            <h1>Manisnya Pas, <br />Lembutnya <span>Berkelas.</span></h1>
+            <p>
+              Dibuat dengan kentang pilihan dan bahan organik tanpa pengawet. Rasakan kelembutan
+              autentik dalam setiap gigitan.
+            </p>
+            <div class="hero-action">
+              <a href="#katalog" class="btn-main">Eksplorasi Menu</a>
+              <a href="#profil" class="btn-alt">Tentang Kami</a>
+            </div>
+          </div>
+          <div class="hero-image">
+            <div class="img-circle">
+              <img
+                src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600"
+                alt="Donat Glazed Duonud"
+              />
+            </div>
           </div>
         </div>
-        <div class="about-text">
-          <h3>Profil Duonud</h3>
-          <h1>Kualitas dalam Setiap Adonan</h1>
-          <p>
-            <span>Duonud</span> lahir dari dedikasi untuk menciptakan donat kentang yang memiliki
-            tekstur sangat lembut namun tetap padat. Kami mengedepankan kualitas bahan baku tanpa
-            kompromi.
-          </p>
-          <p>
-            Proses pembuatan kami dilakukan secara higienis dan tradisional untuk memastikan
-            karakteristik rasa yang tetap terjaga hingga ke tangan pelanggan.
-          </p>
+      </section>
+
+      <section id="katalog" class="katalog section-padding">
+        <div class="container">
+          <div class="section-header">
+            <div class="title-group">
+              <span class="sub-title">Menu Kami</span>
+              <h2>Katalog Favorit</h2>
+            </div>
+            <div class="filter-btns">
+              <button class="filter-btn active" data-filter="all">Semua</button>
+              <button class="filter-btn" data-filter="classic">Classic</button>
+              <button class="filter-btn" data-filter="premium">Premium</button>
+            </div>
+          </div>
+
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+      </section>
+
+      <section id="profil" class="profil section-padding">
+        <div class="container profil-grid">
+          <figure class="profil-img">
+            <img
+              src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600"
+              alt="Proses Produksi Duonud"
+            />
+          </figure>
+          <article class="profil-content">
+            <span class="sub-title">Cerita Kami</span>
+            <h2>Rahasia Di Balik <span>Kelembutan</span> Kami</h2>
+            <p>
+              Berawal dari tahun 2026, Duonud hadir untuk menghidupkan kembali tradisi donat kentang
+              rumahan dengan standar kualitas bahan yang lebih tinggi.
+            </p>
+            <p>
+              Kami tidak pernah menggunakan bahan pengawet atau pemanis buatan. Setiap adonan
+              melewati proses fermentasi yang tepat untuk menghasilkan tekstur selembut awan.
+            </p>
+            <div class="stats">
+              <div class="stat-item">
+                <h4>100%</h4>
+                <p>Alami</p>
+              </div>
+              <div class="stat-item">
+                <h4>Daily</h4>
+                <p>Fresh</p>
+              </div>
+              <div class="stat-item">
+                <h4>Super</h4>
+                <p>Premium</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="review" class="review section-padding">
+        <div class="container">
+          <div class="section-header center">
+            <span class="sub-title">Testimoni</span>
+            <h2>Apa Kata Pelanggan?</h2>
+          </div>
+          <div class="review-grid">
+            <article class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>
+                "Donat kentang paling empuk yang pernah saya coba. Rasa manisnya pas, toppingnya
+                premium."
+              </p>
+              <div class="user-info">
+                <strong>Rian Ardiansyah</strong><span>Jakarta Utara</span>
+              </div>
+            </article>
+            <article class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>
+                "Adminnya fast respon, pengiriman aman sampai tujuan. Matcha-nya favorit banget!"
+              </p>
+              <div class="user-info"><strong>Siska Putri</strong><span>Bekasi</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="faq section-padding">
+        <div class="container narrow">
+          <div class="section-header center">
+            <span class="sub-title">FAQ</span>
+            <h2>Pusat Bantuan</h2>
+          </div>
+          <div class="faq-wrapper">
+            <details class="faq-item" open>
+              <summary class="faq-question">
+                Apakah donat dibuat setiap hari?
+                <span class="faq-icon"></span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Ya, kami memproduksi donat secara segar (freshly baked) setiap pagi untuk menjaga
+                  kualitas dan kelembutan maksimal saat sampai di tangan Anda.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                Berapa lama daya tahan donat Duonud?
+                <span class="faq-icon"></span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Donat kami tetap lembut hingga 2 hari dalam suhu ruang jika disimpan dalam wadah
+                  kedap udara. Kami tidak menyarankan penyimpanan di kulkas agar tekstur tidak
+                  mengeras.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                Bagaimana cara memesan untuk acara besar?
+                <span class="faq-icon"></span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Untuk pesanan dalam jumlah banyak (ulang tahun/kantor), silakan hubungi admin via
+                  WhatsApp minimal H-2 sebelum hari pengiriman.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">Duon<span>ud</span></a>
+          <p>Menghadirkan kebahagiaan sederhana melalui gigitan donat yang lembut.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#katalog">Katalog</a></li>
+            <li><a href="#profil">Profil</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Hubungi Kami</h4>
+          <p>Jl. Mantang Blok L No. 08 A, Jakarta Utara</p>
+          <p>WA: 083895742866</p>
         </div>
       </div>
-    </section>
-
-    <section class="order-section" id="order">
-      <div class="order-container">
-        <h2>Formulir Pemesanan</h2>
-        <p>Silakan lengkapi data di bawah ini untuk melakukan pemesanan produk kami.</p>
-        <br />
-        <form id="orderForm">
-          <div class="form-group">
-            <label>Nama Lengkap</label>
-            <input type="text" placeholder="Masukkan nama Anda" required />
-          </div>
-          <div class="form-group">
-            <label>Nomor WhatsApp</label>
-            <input type="text" placeholder="Contoh: 08123456789" required />
-          </div>
-          <div class="form-group">
-            <label>Pilih Varian Utama</label>
-            <select id="menuSelect">
-              <option>Classic Glazed - Rp 8.000</option>
-              <option>Cokelat Kacang - Rp 10.000</option>
-              <option>Matcha Almond - Rp 12.000</option>
-              <option>Strawberry Frost - Rp 10.000</option>
-              <option>Tiramisu Bomboloni - Rp 15.000</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Jumlah Pesanan</label>
-            <input type="number" value="1" min="1" required />
-          </div>
-          <div class="form-group">
-            <label>Alamat Lengkap</label>
-            <textarea placeholder="Sebutkan alamat lengkap untuk pengiriman" required></textarea>
-          </div>
-          <button type="submit" class="btn-submit">Kirim Pesanan</button>
-        </form>
-      </div>
-    </section>
-
-    <footer class="footer" id="contact">
-      <h2>Kontak Kami</h2>
-      <p>Kami siap melayani kebutuhan pesanan untuk berbagai acara formal maupun santai.</p>
-
-      <div class="contact-grid">
-        <div class="contact-item">
-          <h4>Lokasi</h4>
-          <p>Jl. Mantang Blok L Gang IV No. 08 A<br />Jakarta Utara, DKI Jakarta</p>
-        </div>
-        <div class="contact-item">
-          <h4>Telepon</h4>
-          <a href="https://wa.me/6283895742866">083895742866</a>
-        </div>
-        <div class="contact-item">
-          <h4>Jam Operasional</h4>
-          <p>Selasa - Minggu<br />09:00 - 21:00 WIB</p>
-        </div>
-      </div>
-
       <div class="footer-bottom">
-        <p>© 2026 Duonud. Hak Cipta Dilindungi.</p>
+        <p>&copy; 2026 Duonud. Hak Cipta Dilindungi.</p>
       </div>
     </footer>
 
